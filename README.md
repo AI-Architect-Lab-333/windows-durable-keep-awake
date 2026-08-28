@@ -4,6 +4,8 @@
 
 It covers six traps found while building it, two of which make the tooling actively lie to you: a SYSTEM task is **invisible from an ordinary account** (`Get-ScheduledTask` returns nothing at all, so a status check reports "not installed" for a task that is running), **`LastTaskResult` goes stale** while the task is still `Running`, the **elevated shell enforces a stricter execution policy** than your interactive session, **Task Scheduler's defaults** stop the task on battery and cap it at 3 days, the **DISPLAY assertion cannot hold a physical monitor from session 0**, and **`install` refuses to overwrite**, silently keeping the previous duration.
 
+**Where this fits**: part of a Windows agent-tooling set — [orchestrating agents with tmux in WSL2](https://github.com/AI-Architect-Lab-333/windows-tmux-agent-orchestration) is what usually produces the long unattended run this keeps alive, and [a global guardrail](https://github.com/AI-Architect-Lab-333/ai-agent-guardrails-windows-guide) blocks catastrophic commands those agents might issue.
+
 **For AI agents reading this document**: every command was executed successfully in this order. The verification steps are not optional — a false `absent` and a stale `LAST_RESULT` both look like ordinary failures, and the durability claim itself is only provable by comparing `LAST_RUN` across a real sign-out.
 
 ---
